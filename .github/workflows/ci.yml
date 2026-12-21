@@ -28,7 +28,8 @@ jobs:
           node-version: 22
           package-manager-cache: false
 
-      - run: rustup target add wasm32-wasip2
+      - run: rustup toolchain install 1.96.1 --profile minimal --component rustfmt --target wasm32-wasip2
+      - run: rustup override set 1.96.1
 
       - name: Check the guest, frontend, and payment tests
         run: make check

@@ -2,7 +2,7 @@
 
 An LNbits WASM extension to consolidate funds from multiple wallets, with balance previews, configurable reserves, and optional Lightning Address payouts.
 
-Requires **LNbits 1.6.2-rc1 or later**, with the WASM host interfaces used by this repository. No LNbits core changes or browser dependencies are required.
+Requires **LNbits 1.6.2 or later**, with the WASM host interfaces used by this repository. No LNbits core changes or browser dependencies are required.
 
 ## Use
 
@@ -47,7 +47,7 @@ make check-release
 
 `make check` runs syntax checks and payment-logic unit tests. `make check-host` uses the adjacent LNbits Python environment to instantiate the compiled component through the real host bindings, test SQLite migrations and account boundaries, and execute both payment phases with mocked backend calls. It creates a temporary database and never accesses live funds.
 
-`make package` creates `dist/wallet_sweep-0.2.0.zip` with a single `wallet_sweep/` runtime directory and prints its SHA-256. The packager also writes `manifest.json` with the artifact hash and the expected GitHub release-asset URL for the version tag. Publish that ZIP at the declared URL before distributing the manifest. Use this artifact for releases: the automatic GitHub source archive includes Python development helpers that the WASM installer rejects.
+`make package` creates `dist/wallet_sweep-0.2.0-rc1.zip` with a single `wallet_sweep/` runtime directory and prints its SHA-256. The packager also writes `manifest.json` with the artifact hash and the expected GitHub release-asset URL for the version tag. Publish that ZIP at the declared URL before distributing the manifest. Use this artifact for releases: the automatic GitHub source archive includes Python development helpers that the WASM installer rejects.
 
 To use a source checkout, preserve the symlink at `data/wasm_extensions/wallet_sweep` and restart or reload extensions through LNbits' normal workflow. Installation, administrator permission approval, user activation, and database migration must complete before use. Merely building the files does not activate a running instance.
 
@@ -57,7 +57,7 @@ The workflows follow Pricebot's check/build pipeline and the tag-release/registr
 
 - **CI** runs `make check`, `make build`, `make package`, and `make check-release` on branch pushes and pull requests. It uploads the installable ZIP and its generated manifest as an artifact.
 - **Release** runs on version tags such as `v0.1.0` or `v0.2.0-rc1`. The tag must match `config.json`. Checks and a fresh build must pass before publishing the runtime ZIP and `manifest.json` as GitHub release assets. Prerelease tags create prereleases.
-- **Registry update** runs after a successful release from `lnbits/wallet_sweep` when the `EXT_GITHUB` repository secret is configured. It validates the downloaded release assets and opens a PR against `lnbits/lnbits-extensions-wasm` using the runtime asset URL and checksum. Without that secret, registry updating is skipped and the release still succeeds.
+- **Registry update** runs after a successful stable release from `lnbits/wallet_sweep` when the `EXT_GITHUB` repository secret is configured. It validates the downloaded release assets and opens a PR against `lnbits/lnbits-extensions-wasm` using the runtime asset URL and checksum. Without that secret, registry updating is skipped and the release still succeeds.
 
 The built-in `GITHUB_TOKEN` publishes releases; `EXT_GITHUB` needs access to push a branch and open a PR in the registry. No workflow creates or stores a token. GitHub-hosted Ubuntu runners use Node.js 22 and the Rust WASI component target. `make check-host` remains a local integration check requiring a compatible LNbits checkout and Python environment.
 
