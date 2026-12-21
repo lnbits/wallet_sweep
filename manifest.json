@@ -3,14 +3,14 @@
     {
       "id": "wallet_sweep",
       "name": "Wallet Sweep",
-      "version": "0.2.0",
-      "archive": "https://github.com/lnbits/wallet_sweep/releases/download/v0.2.0/wallet_sweep-0.2.0.zip",
-      "hash": "f59ace2dd316fe39ba8ed6a0003ec32daf8748ba67cad926f9da3c0cbc85161d",
+      "version": "0.2.0-rc1",
+      "archive": "https://github.com/lnbits/wallet_sweep/releases/download/v0.2.0-rc1/wallet_sweep-0.2.0-rc1.zip",
+      "hash": "9d5da042f4ce299e7906ad13de1ee18ee47a8b3ac018728f6525e1a619490bc0",
       "repo": "https://github.com/lnbits/wallet_sweep",
-      "icon": "https://raw.githubusercontent.com/lnbits/wallet_sweep/v0.2.0/static/assets/icon.png",
+      "icon": "https://raw.githubusercontent.com/lnbits/wallet_sweep/v0.2.0-rc1/static/assets/icon.png",
       "short_description": "Gather funds from your wallets and optionally send them to a Lightning Address.",
       "min_lnbits_version": "1.6.2",
-      "html_url": "https://github.com/lnbits/wallet_sweep/releases/tag/v0.2.0",
+      "html_url": "https://github.com/lnbits/wallet_sweep/releases/tag/v0.2.0-rc1",
       "extension_type": "wasm"
     }
   ]

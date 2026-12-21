@@ -3,7 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parents[2]
 config = json.loads((root / "config.json").read_text())
@@ -13,10 +13,13 @@ files = [root / name for name in ["config.json", "LICENSE", "README.md"]]
 for directory in ["wasm", "storage", "static", "ui"]:
     files.extend(p for p in (root / directory).rglob("*") if p.is_file())
 assert (root / config["wasm"]["module"]).is_file(), "Build the component first."
-with ZipFile(output, "w", ZIP_DEFLATED) as archive:
+with ZipFile(output, "w") as archive:
     for path in sorted(files):
         assert path.suffix not in {".py", ".pyc", ".pyo", ".so", ".pyd"}
-        archive.write(path, str(Path(config["id"]) / path.relative_to(root)))
+        # Keep the manifest digest independent of checkout times and local modes.
+        info = ZipInfo((Path(config["id"]) / path.relative_to(root)).as_posix())
+        info.external_attr = 0o100644 << 16
+        archive.writestr(info, path.read_bytes())
 digest = hashlib.sha256(output.read_bytes()).hexdigest()
 repository = "https://github.com/lnbits/wallet_sweep"
 manifest = {

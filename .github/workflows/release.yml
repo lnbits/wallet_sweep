@@ -35,12 +35,14 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: python3 dev/scripts/validate_release.py --metadata-only --tag "$RELEASE_TAG"
 
-      - run: rustup target add wasm32-wasip2
+      - run: rustup toolchain install 1.96.1 --profile minimal --component rustfmt --target wasm32-wasip2
+      - run: rustup override set 1.96.1
 
       - name: Check and build WASM
         run: |
           make check
           make build
+          git diff --exit-code -- wasm/module.wasm
 
       - name: Package and validate release files
         env:
@@ -55,6 +57,7 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           flags=()
+          (cd dist && sha256sum wallet_sweep-*.zip > SHA256SUMS)
           if [[ "$RELEASE_TAG" == *-* ]]; then
             flags+=(--prerelease)
           fi
@@ -64,12 +67,12 @@ jobs:
             --title "$RELEASE_TAG" \
             --generate-notes \
             "${flags[@]}" \
-            dist/wallet_sweep-*.zip manifest.json
+            dist/wallet_sweep-*.zip manifest.json dist/SHA256SUMS
 
   pullrequest:
     name: Update WASM extension registry
     needs: release
-    if: github.repository == 'lnbits/wallet_sweep'
+    if: github.repository == 'lnbits/wallet_sweep' && !contains(github.ref_name, '-')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
